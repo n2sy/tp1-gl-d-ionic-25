@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://cdn.jsdelivr.net/npm/@ionic/core/dist/ionic/ionic.js"
+    ></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@ionic/core/css/ionic.bundle.css"
+    />
+    <style>
+      .category-alimentation {
+        --ion-color-primary: #4caf50;
+      }
+      .category-transport {
+        --ion-color-primary: #2196f3;
+      }
+      .category-loisirs {
+        --ion-color-primary: #ff9800;
+      }
+      .category-sante {
+        --ion-color-primary: #f44336;
+      }
+      .category-education {
+        --ion-color-primary: #9c27b0;
+      }
+      .category-autres {
+        --ion-color-primary: #607d8b;
+      }
+
+      .category-badge {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        border-radius: 12px;
+        margin-right: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <ion-app>
+      <ion-header>
+        <ion-toolbar color="secondary">
+          <ion-title>Gestionnaire des dépenses</ion-title>
+        </ion-toolbar>
+      </ion-header>
+      <ion-content>
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Nouvelle dépense</ion-card-title>
+          </ion-card-header>
+
+          <ion-card-content>
+            <ion-input id="intitule" label="Intitulé" type="text"></ion-input>
+            <ion-input id="montant" label="Montant" type="number"></ion-input>
+            <ion-select id="categorie" label="Catégorie">
+              <ion-select-option value="alimentation"
+                >🍽️ Alimentation</ion-select-option
+              >
+              <ion-select-option value="transport"
+                >🚗 Transport</ion-select-option
+              >
+              <ion-select-option value="loisirs">🎮 Loisirs</ion-select-option>
+              <ion-select-option value="education"
+                >📚 Éducation</ion-select-option
+              >
+              <ion-select-option value="sante">⚕️Santé</ion-select-option>
+              <ion-select-option value="Autres">📦 Autres</ion-select-option>
+            </ion-select>
+
+            <div class="ion-text-right ion-margin-vertical">
+              <ion-button id="btn-add" fill="outline" color="success"
+                >Ajouter <ion-icon slot="start" name="add"></ion-icon
+              ></ion-button>
+              <ion-button id="btn-reset" fill="outline" color="danger">
+                <ion-icon slot="end" name="close"></ion-icon
+                >Reinitialiser</ion-button
+              >
+            </div>
+          </ion-card-content>
+        </ion-card>
+        <ion-list id="liste-dep">
+          <ion-item>
+            <ion-badge class="category-badge" color="medium"
+              >💼 Aucune dépense</ion-badge
+            >
+            <ion-label>Aucune dépense enregistrée</ion-label>
+          </ion-item>
+        </ion-list>
+        <div class="ion-margin">
+          <strong
+            >Total des dépenses : <span id="total-dep">..... €</span></strong
+          >
+        </div>
+      </ion-content>
+    </ion-app>
+    <script src="script.js"></script>
+  </body>
+</html>
